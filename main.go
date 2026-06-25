@@ -18,10 +18,18 @@ func textFunc(w http.ResponseWriter, r *http.Request)  {
 		return
 	}
 
-     text := r.FormValue("text")
+     text:= r.FormValue("text")
+	 
+	 
+
+	 if text == "" {
+		http.Error(w,"text is empty", 400)
+		return
+	 }
 
 
 	fmt.Fprintf(w, "hi valentine: %s\n",text)
+	fmt.Println("someone visited!")
 }
 	
 
