@@ -1,48 +1,40 @@
-package main
+package main 
 
-import (
-	"fmt"
-	"net/http"
-)
-
-func homePage(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "my name is valentine!")
-	fmt.Fprintf(w,"sameone visited")
-}
-
-func family(w http.ResponseWriter, r *http.Request)  {
-	fmt.Fprintf(w,"hello word! from oke-c web")
-	
-}
-
-func main() {
-	http.HandleFunc("/", homePage)
-	http.HandleFunc("/home", family)
-
-
-	http.ListenAndServe(":8080", nil)
-}
-package main
-
-import (
-	"fmt"
-	"net/http"
+import(
+"fmt"
+"net/http"
 )
 
 func main()  {
-	http.HandleFunc("/", homePage)
-	http.HandleFunc("/hello", homeHello)
+	http.HandleFunc("/hello", textFunc)
+	http.HandleFunc("/", formPage)
 
 	http.ListenAndServe(":8080", nil)
 }
 
-func homePage(w http.ResponseWriter, r *http.Request)  {
-	fmt.Fprintf(w, "hi gift!")
-	fmt.Println("someone visited")
-	http.Error(w, "msg",404)
-}
+func textFunc(w http.ResponseWriter, r *http.Request)  {
+	if r.Method != http.MethodPost{
+		http.Error(w, "method is not allowed", 405)
+		return
+	}
 
-func homeHello(d http.ResponseWriter, b *http.Request)  {
-	fmt.Fprintf(d, "hello,world!")
-}
+     text := r.FormValue("text")
 
+
+	fmt.Fprintf(w, "hi valentine: %s\n",text)
+}
+	
+
+func formPage(w http.ResponseWriter, r *http.Request) {
+	html := `
+	<html>
+	<body>
+		<form action="/hello" method="POST">
+			<input type="text" name="text" placeholder="Enter txex" />
+			<button type="submit">Send</button>
+		</form>
+	</body>
+	</html>`
+
+	fmt.Fprintln(w, html)
+}
